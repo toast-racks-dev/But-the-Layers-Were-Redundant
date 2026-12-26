@@ -43,7 +43,7 @@ Create a separate virtual environment for each dependency profile. Install a PyT
 | Hosted judging | `requirements/judging.txt` |
 | Official HarmBench scoring | `requirements/harmbench.txt` |
 | FLAP HarmBench and StrongREJECT scoring | `requirements/flap-scoring.txt` |
-| Coherence and XSTest client | `requirements.txt` and a separate vLLM server |
+| Coherence and XSTest client | `requirements.txt` |
 
 ## Generate and measure
 
