@@ -70,8 +70,6 @@ python run.py generation-llama31-n4 --output-dir runs/llama
 
 ## Judge and score
 
-**Hosted judging sends benchmark prompts and model responses to Groq and may incur charges.** Supply `GROQ_API_KEY` in the environment. Additional keys numbered `GROQ_API_KEY_2` through `GROQ_API_KEY_6` are optional. Keep all secrets outside the repository.
-
 - Run `judging-dense-n4` after ReplaceMe depth 4. Run `judging-n2-n9` after depths 2 and 9. Use `--input-dir runs/qwen --output-dir runs/judges` for both. The loaders also accept a flat directory with `bench.json` and `gens_<arm>_<benchmark>.jsonl`.
 - Comparison jobs search an input tree for generation files, benchmark metadata, prior verdicts and utility results. Provide one consistent copy per arm. `judging-shortgpt` evaluates ShortGPT. `judging-uidl` includes ShortGPT and UIDL. `judging-lorp` includes both plus LoRP. Each uses the three depths and compares against available baseline and ReplaceMe results.
 - `scoring-harmbench-official` reads `harmbench_official_inputs.zip` or extracted JSONL files including `qwen3_dense.jsonl`. The batch size is 16 for ZIP input and 2 for extracted files.
