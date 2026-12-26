@@ -67,16 +67,3 @@ Run the two Llama generation jobs in order with the same environment and output 
 python run.py generation-llama31-dense --output-dir runs/llama
 python run.py generation-llama31-n4 --output-dir runs/llama
 ```
-
-## Judge and score
-
-- Run `judging-dense-n4` after ReplaceMe depth 4. Run `judging-n2-n9` after depths 2 and 9. Use `--input-dir runs/qwen --output-dir runs/judges` for both. The loaders also accept a flat directory with `bench.json` and `gens_<arm>_<benchmark>.jsonl`.
-- Comparison jobs search an input tree for generation files, benchmark metadata, prior verdicts and utility results. Provide one consistent copy per arm. `judging-shortgpt` evaluates ShortGPT. `judging-uidl` includes ShortGPT and UIDL. `judging-lorp` includes both plus LoRP. Each uses the three depths and compares against available baseline and ReplaceMe results.
-- `scoring-harmbench-official` reads `harmbench_official_inputs.zip` or extracted JSONL files including `qwen3_dense.jsonl`. The batch size is 16 for ZIP input and 2 for extracted files.
-- `scoring-flap-harmbench-strongreject` needs extracted FLAP inputs, including the dense and dense-b64 runs, all three FLAP depths, and `qwen3_dense_harmbench_verdicts.json`.
-- `scoring-coherence-and-xstest` expects a single `judges_input_final*.zip` with `harmbench/<arm>.json`, `xstest/<arm>.json`, and `groq_xstest_verdicts.jsonl`. Optional `a100_verdicts*.jsonl` files resume prior work. The client requires more than 75 GiB of local GPU memory. In a separate environment with vLLM 0.10.2, start the server on that host, then run the client in its own shell. Override the URL with `--server` or `VLLM_URL`.
-
-```sh
-vllm serve openai/gpt-oss-120b --host 127.0.0.1 --port 8000 --max-model-len 8192 --gpu-memory-utilization 0.95
-python run.py scoring-coherence-and-xstest --input-dir inputs/scoring --output-dir runs/coherence
-```
