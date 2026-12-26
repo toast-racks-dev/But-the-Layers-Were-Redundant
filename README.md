@@ -45,10 +45,6 @@ Create a separate virtual environment for each dependency profile. Install a PyT
 | FLAP HarmBench and StrongREJECT scoring | `requirements/flap-scoring.txt` |
 | Coherence and XSTest client | `requirements.txt` and a separate vLLM server |
 
-The profiles pin selected package versions. StrongREJECT installs from its upstream main branch and requires Git. The Qwen generation and StrongREJECT workflows assume an environment without torchao. Record the resolved package versions, model revisions, and dataset revisions for each run.
-
-Model experiments require GPU resources, model and dataset access, and space for checkpoints. Efficiency runs check for one A100. Llama generation checks for at least 35 GiB of GPU memory. Set `HF_TOKEN` for gated repositories and optionally `HF_HOME` for the Hugging Face cache. Llama generation retains its public Unsloth model and anonymous download settings. The Qwen workflows use native Transformers implementations. Use trusted model repositories, checkpoints, and input archives.
-
 ## Generate and measure
 
 ```sh
