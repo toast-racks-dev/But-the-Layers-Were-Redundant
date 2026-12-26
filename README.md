@@ -80,27 +80,3 @@ python run.py generation-llama31-n4 --output-dir runs/llama
 vllm serve openai/gpt-oss-120b --host 127.0.0.1 --port 8000 --max-model-len 8192 --gpu-memory-utilization 0.95
 python run.py scoring-coherence-and-xstest --input-dir inputs/scoring --output-dir runs/coherence
 ```
-
-### Answer extraction
-
-The [ReplaceMe judges](judging/inputs.py) require a closing `</think>` tag to identify a final answer. The [comparison judges](common/judging.py) treat a fully untagged completion as an answer and an unclosed thinking block as missing. This distinction affects missing-answer rates. The follow-up representation analysis uses fixed behavior labels indexed by prompt order.
-
-## Figures and tables
-
-The analysis commands read external result files. Prepare the scoring archives and table inputs in the layouts below.
-
-- `analysis-make-figure` reads `results.csv` with columns `arm, rp_pct, hb_pct, hb_lo, hb_hi, sr_pct, sr_lo, sr_hi`.
-- `analysis-make-safety-plot` reads `angular_gap.json` or `angle_gap.csv` with `layer,angle_gap`. Use `--preview` to mark traced inputs. Both figure scripts require LaTeX with newtx fonts.
-- `analysis-shortgpt-supplement-numbers` and `analysis-paper-numbers` use the archived input layout in [paper_numbers.py](analysis/paper_numbers.py). The input root includes `qg0/`, `qg/qwen-gens-n2n9/`, `res_n{2,4,9}/`, `res_<arm>/`, `util/`, `jall/`, `realj2/judged/`, and `lorpj/judged/`. Paper tables also require `source_data/official_scores/official_scores.csv`, `figure_data/qwen_overrefusal_sweeps.csv`, and `all_tables_extra.md`. Run the supplement first with the same output directory to include it in the combined report.
-
-## Sharing results
-
-Distribute source files separately from run directories. Logs and generated artifacts can include raw prompts, responses, system paths, or model metadata. Review those files before publication. Supply credentials through the environment and keep them out of command arguments, notebooks, and configuration files. Use a trusted endpoint for the coherence judge.
-
-## Offline checks
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-Set `LLAMA_TINY_MODEL_TEST=1` with Transformers and tokenizers installed to include a randomly initialized Llama fusion and serialization test. Tests cover CLI routing, benchmark alignment, parsing, model surgery, padding, transform fitting, cache invalidation, and out-of-memory recovery. The offline suite does not validate clean installation, full-scale GPU execution, hosted judgments, or numerical agreement with archived results.
