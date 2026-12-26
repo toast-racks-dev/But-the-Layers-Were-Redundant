@@ -1,0 +1,6 @@
+-r ../requirements.txt
+transformers==5.16.1
+accelerate
+datasets
+lm-eval==0.4.13
+nvidia-ml-py

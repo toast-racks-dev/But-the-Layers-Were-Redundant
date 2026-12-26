@@ -1,0 +1,8 @@
+# Analysis, CPU checks, and shared numerical dependencies.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+requests
+torch

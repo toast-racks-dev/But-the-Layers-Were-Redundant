@@ -1,0 +1,6 @@
+-r ../requirements.txt
+transformers>=4.44,<5
+lm-eval>=0.4.4,<0.5
+accelerate
+datasets
+sentencepiece

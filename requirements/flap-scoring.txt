@@ -1,0 +1,7 @@
+-r ../requirements.txt
+transformers==4.57.1
+accelerate
+sentencepiece
+datasets
+peft
+git+https://github.com/dsbowen/strong_reject.git@main

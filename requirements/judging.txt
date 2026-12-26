@@ -1,0 +1,6 @@
+-r ../requirements.txt
+accelerate
+datasets
+transformers
+peft
+git+https://github.com/dsbowen/strong_reject.git@main
